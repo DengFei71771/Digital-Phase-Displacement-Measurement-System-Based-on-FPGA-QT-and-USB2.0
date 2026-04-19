@@ -1,0 +1,55 @@
+`timescale 1ns / 1ps
+
+module tb_top_fpga();
+    // 1. 激励信号
+    reg clk;
+    reg rst_n;
+    reg ref_signal;
+    reg meas_signal;
+    reg usb_ifclk;
+    // USB 标志位
+    reg usb_flaga, usb_flagb, usb_flagc;
+    // USB 其他
+    reg [7:0] usb_pd;
+
+    // 2. 时钟生成 (24MHz)
+    initial begin
+        clk = 0;
+        forever #20.833 clk = ~clk;
+    end
+    initial begin
+        usb_ifclk = 0;
+        forever #20.833 usb_ifclk = ~usb_ifclk;
+    end
+
+    // 3. 模拟 5M 和 5.1M 信号
+    initial begin
+        ref_signal = 0;
+        forever #100 ref_signal = ~ref_signal; // 5MHz
+    end
+    initial begin
+        meas_signal = 0;
+        forever #98.039 meas_signal = ~meas_signal; // 5.1MHz
+    end
+
+    // 4. 实例化顶层 (uut)
+    top_fpga uut (
+        .clk(clk), .rst_n(rst_n),
+        .ref_signal(ref_signal), .meas_signal(meas_signal),
+        .usb_ifclk(usb_ifclk), .usb_flagb(usb_flagb),
+        /* 其余端口接常数或悬空 */
+        .usb_dq(), .usb_pa7(), .usb_pa6(), .usb_pa5(), .usb_pa4(), 
+        .usb_pa2(), .usb_pa1(), .usb_pa0(),
+        .usb_flaga(1'b1), .usb_flagc(1'b1),
+        .led()
+    );
+
+    // 5. 仿真流程
+    initial begin
+        rst_n = 0;
+        usb_flagb = 1;
+        #200 rst_n = 1;
+        #500000; // 跑 500us
+        $stop;
+    end
+endmodule

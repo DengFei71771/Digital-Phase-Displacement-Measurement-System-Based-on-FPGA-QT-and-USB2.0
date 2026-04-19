@@ -1,0 +1,93 @@
+`timescale 1ns / 1ps
+
+module edge_counter_calculator(
+    input  wire clk,
+    input  wire rst_n,
+    input  wire valid_in,          // 输入一组数据有效（打一拍）
+    input  wire [31:0] N_plus,     // ref↑→meas↑
+    input  wire [31:0] N_minus,    // meas↑→ref↑
+    input  wire [31:0] Np_prime,   // ref↓→meas↓
+    input  wire [31:0] Nm_prime,   // meas↓→ref↓
+    
+    output reg  signed [31:0] calculation_result,  // 最终计算结果
+    output reg  valid_out          // 结果有效打一拍
+);
+    // 固定小数定标：*1024 后再 >>10，资源小、精度足够
+    localparam integer SCALE = 10;         // 2^10 = 1024
+    localparam integer HALF  = 1 << 9;     // 512，用于四舍五入
+
+    // 明确转换为"带符号"的 33 位数，避免无符号下溢回卷
+    wire signed [32:0] sN_plus    = $signed({1'b0, N_plus});
+    wire signed [32:0] sN_minus   = $signed({1'b0, N_minus});
+    wire signed [32:0] sNp_prime  = $signed({1'b0, Np_prime});
+    wire signed [32:0] sNm_prime  = $signed({1'b0, Nm_prime});
+
+    // 中间量（32 位足够，因计数量级很小）
+    reg signed [31:0] frac1;     // 约等于 (N+ - N-)/(N+ + N-) * 1024
+    reg signed [31:0] frac2;     // 约等于 (N'+ - N'-)/(N'+ + N'-) * 1024
+    reg signed [31:0] sum_frac;  // 两个相加（*1024 标度）
+    reg signed [31:0] term;      // 90 * sum_frac
+    reg signed [31:0] rounded;   // (term / 1024) 四舍五入结果
+    reg signed [31:0] final_calc;
+
+    // 3 拍流水
+    reg [1:0] st;
+    localparam IDLE=2'b00, S1=2'b01, S2=2'b10, S3=2'b11;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            frac1 <= 0; frac2 <= 0; sum_frac <= 0; term <= 0; rounded <= 0; final_calc <= 0;
+            calculation_result <= 0;
+            valid_out <= 1'b0;
+            st <= IDLE;
+        end else begin
+            valid_out <= 1'b0;
+
+            case (st)
+                IDLE: begin
+                    if (valid_in) st <= S1;
+                end
+
+                // 计算 frac1
+                S1: begin
+                    if ((sN_plus + sN_minus) != 0) begin
+                        // ((N+ - N-) * 1024) / (N+ + N-)   —— 全程显式有符号
+                        frac1 <= ( (sN_plus - sN_minus) <<< SCALE ) / (sN_plus + sN_minus);
+                    end else begin
+                        frac1 <= 0;
+                    end
+                    st <= S2;
+                end
+
+                // 计算 frac2
+                S2: begin
+                    if ((sNp_prime + sNm_prime) != 0) begin
+                        frac2 <= ( (sNp_prime - sNm_prime) <<< SCALE ) / (sNp_prime + sNm_prime);
+                    end else begin
+                        frac2 <= 0;
+                    end
+                    st <= S3;
+                end
+
+                // 汇总并输出：180 + round( 90 * (frac1+frac2)/1024 )
+                S3: begin
+                    sum_frac <= frac1 + frac2;         // 量纲：*1024
+                    term     <= (frac1 + frac2) * 90;  // 量纲：*1024 * 90
+
+                    // 有符号四舍五入：加/减 512 再算算术右移 10
+                    if ( ( (frac1 + frac2) * 90 ) >= 0 )
+                        rounded <= ( ( (frac1 + frac2) * 90 ) + HALF ) >>> SCALE;
+                    else
+                        rounded <= ( ( (frac1 + frac2) * 90 ) - HALF ) >>> SCALE;
+
+                    final_calc        <= 180 + rounded;
+                    calculation_result<= 180 + rounded;
+                    valid_out         <= 1'b1;
+                    st                <= IDLE;
+                end
+            endcase
+        end
+    end
+
+endmodule
+

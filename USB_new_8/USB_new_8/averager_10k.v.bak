@@ -1,0 +1,130 @@
+`timescale 1ns / 1ps
+
+module averager_10k (
+    input  wire clk,                // 120MHz 时钟
+    input  wire rst_n,              // 复位信号
+    input  wire valid_in,           // 前端计算完成的脉冲
+    input  wire signed [31:0] phase_in, // 瞬时相位 (放大了 1000 倍)
+    input  wire signed [31:0] cycle_in, // 瞬时整圈数
+
+    output reg  signed [31:0] avg_phase_out, // 10kHz 平均后的相位
+    output reg  signed [31:0] cycle_out,     // 10kHz 对应的最新圈数
+    output reg  valid_out                    // 10kHz 输出有效脉冲
+);
+
+    // ==========================================
+    // 1. 10kHz (100us) 严格定时器 (基于 120MHz 时钟)
+    // ==========================================
+    reg [13:0] timer_10k;
+    reg timer_tick;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            timer_10k <= 0;
+            timer_tick <= 0;
+        end else begin
+            // 120,000,000 / 10,000 = 12,000 个周期
+            if (timer_10k == 14'd11999) begin
+                timer_10k <= 0;
+                timer_tick <= 1'b1;
+            end else begin
+                timer_10k <= timer_10k + 1'b1;
+                timer_tick <= 1'b0;
+            end
+        end
+    end
+
+    // ==========================================
+    // 2. 累加器与快照寄存器
+    // ==========================================
+    reg [47:0] sum_phase;         // 48位足以装下 10MHz 时的所有相位之和
+    reg [15:0] count;             // 记录 100us 内累加了多少次 (最大约 1000)
+    reg signed [31:0] latched_cycle; // 锁存最新的圈数
+
+    reg [47:0] div_numer;         // 被除数快照
+    reg [15:0] div_denom;         // 除数快照
+    reg signed [31:0] div_cycle;  // 圈数快照
+    reg start_div;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            sum_phase <= 0;
+            count <= 0;
+            latched_cycle <= 0;
+            start_div <= 0;
+        end else begin
+            start_div <= 0;
+            
+            // 收到一个前端测相数据，直接累加
+            if (valid_in) begin
+                sum_phase <= sum_phase + phase_in;
+                count <= count + 1'b1;
+                latched_cycle <= cycle_in; // 圈数不需要平均，只保留最新状态
+            end
+
+            // 100us 定时到达，准备除法
+            if (timer_tick) begin
+                if (count > 0) begin
+                    // 处理极端情况：刚好在 tick 的这一拍来了数据
+                    div_numer <= valid_in ? (sum_phase + phase_in) : sum_phase;
+                    div_denom <= valid_in ? (count + 1'b1) : count;
+                    div_cycle <= valid_in ? cycle_in : latched_cycle;
+                    start_div <= 1'b1;
+                end
+                // 累加器清零，开始下一个 100us 的征程
+                sum_phase <= 0;
+                count <= 0;
+            end
+        end
+    end
+
+    // ==========================================
+    // 3. 48-bit / 16-bit 极速纯硬件串行除法器
+    // 耗时 48 拍 (400ns)，远小于 100us，绝不会堵塞
+    // ==========================================
+    reg [47:0] A; // 被除数寄存器
+    reg [15:0] B; // 除数寄存器
+    reg [47:0] Q; // 商寄存器
+    reg [15:0] R; // 余数寄存器
+    reg [5:0]  i; // 步进计数器 (0~48)
+    reg busy;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            busy <= 0;
+            valid_out <= 0;
+            avg_phase_out <= 0;
+            cycle_out <= 0;
+        end else begin
+            valid_out <= 0; // 默认拉低
+            
+            if (start_div) begin
+                A <= div_numer;
+                B <= div_denom;
+                Q <= 0;
+                R <= 0;
+                i <= 48;
+                busy <= 1'b1;
+            end else if (busy) begin
+                if (i > 0) begin
+                    // 移位减法核心逻辑
+                    if ({R[14:0], A[i-1]} >= B) begin
+                        R <= {R[14:0], A[i-1]} - B;
+                        Q[i-1] <= 1'b1;
+                    end else begin
+                        R <= {R[14:0], A[i-1]};
+                        Q[i-1] <= 1'b0;
+                    end
+                    i <= i - 1'b1;
+                end else begin
+                    // 除法完成，输出有效数据
+                    busy <= 0;
+                    avg_phase_out <= Q[31:0]; // 平均相位必然落在 32 位内
+                    cycle_out <= div_cycle;
+                    valid_out <= 1'b1;
+                end
+            end
+        end
+    end
+
+endmodule

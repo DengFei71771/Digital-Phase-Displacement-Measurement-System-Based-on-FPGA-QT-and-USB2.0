@@ -1,0 +1,14 @@
+Partition Merge Status : Successful - Wed Dec 24 14:11:05 2025
+Quartus Prime Version : 18.0.0 Build 614 04/24/2018 SJ Standard Edition
+Revision Name : top_fpga
+Top-level Entity Name : top_fpga
+Family : Cyclone IV E
+Total logic elements : 5,332 / 6,272 ( 85 % )
+    Total combinational functions : 3,476 / 6,272 ( 55 % )
+    Dedicated logic registers : 3,686 / 6,272 ( 59 % )
+Total registers : 3686
+Total pins : 34 / 180 ( 19 % )
+Total virtual pins : 0
+Total memory bits : 38,506 / 276,480 ( 14 % )
+Embedded Multiplier 9-bit elements : 4 / 30 ( 13 % )
+Total PLLs : 1 / 2 ( 50 % )

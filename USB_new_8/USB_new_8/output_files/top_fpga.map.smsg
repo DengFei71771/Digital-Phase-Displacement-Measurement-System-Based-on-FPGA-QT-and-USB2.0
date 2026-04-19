@@ -1,0 +1,1 @@
+Warning (10268): Verilog HDL information at edge_counter_calculator.v(73): always construct contains both blocking and non-blocking assignments File: C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_counter_calculator.v Line: 73

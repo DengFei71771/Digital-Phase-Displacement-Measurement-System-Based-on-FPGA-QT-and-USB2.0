@@ -1,0 +1,608 @@
+Partition Merge report for top_fpga
+Wed Dec 24 14:11:05 2025
+Quartus Prime Version 18.0.0 Build 614 04/24/2018 SJ Standard Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Partition Merge Summary
+  3. Partition Merge Netlist Types Used
+  4. Connections to In-System Debugging Instance "auto_signaltap_0"
+  5. Partition Merge Partition Statistics
+  6. Partition Merge Partition Pin Processing
+  7. Partition Merge Resource Usage Summary
+  8. Partition Merge RAM Summary
+  9. Partition Merge DSP Block Usage Summary
+ 10. Partition Merge Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Partition Merge Summary                                                              ;
++------------------------------------+-------------------------------------------------+
+; Partition Merge Status             ; Successful - Wed Dec 24 14:11:05 2025           ;
+; Quartus Prime Version              ; 18.0.0 Build 614 04/24/2018 SJ Standard Edition ;
+; Revision Name                      ; top_fpga                                        ;
+; Top-level Entity Name              ; top_fpga                                        ;
+; Family                             ; Cyclone IV E                                    ;
+; Total logic elements               ; 5,332 / 6,272 ( 85 % )                          ;
+;     Total combinational functions  ; 3,476 / 6,272 ( 55 % )                          ;
+;     Dedicated logic registers      ; 3,686 / 6,272 ( 59 % )                          ;
+; Total registers                    ; 3686                                            ;
+; Total pins                         ; 34 / 180 ( 19 % )                               ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 38,506 / 276,480 ( 14 % )                       ;
+; Embedded Multiplier 9-bit elements ; 4 / 30 ( 13 % )                                 ;
+; Total PLLs                         ; 1 / 2 ( 50 % )                                  ;
++------------------------------------+-------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Netlist Types Used                                                                                            ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Partition Name                 ; Partition Type ; Netlist Type Used ; Netlist Type Requested ; Partition Contents             ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+; Top                            ; User-created   ; Post-Fit          ; Post-Fit               ;                                ;
+; sld_hub:auto_hub               ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_hub:auto_hub               ;
+; sld_signaltap:auto_signaltap_0 ; Auto-generated ; Post-Synthesis    ; Post-Synthesis         ; sld_signaltap:auto_signaltap_0 ;
+; hard_block:auto_generated_inst ; Auto-generated ; Source File       ; Source File            ; hard_block:auto_generated_inst ;
++--------------------------------+----------------+-------------------+------------------------+--------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Connections to In-System Debugging Instance "auto_signaltap_0"                                                                                                                                                                                                                                                                       ;
++----------------------------------------------+---------------+-----------+--------------------------------+-------------------+-------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Name                                         ; Type          ; Status    ; Partition Name                 ; Netlist Type Used ; Actual Connection                   ; Details                                                                                                                                                        ;
++----------------------------------------------+---------------+-----------+--------------------------------+-------------------+-------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; edge_counter_calculator:u_calculator|st      ; pre-synthesis ; missing   ; Top                            ; post-fit          ; GND                                 ; The name does not exist in your design or refers to an invalid hierarchy or bus element.  You may have modified your design after creating the debug instance. ;
+; edge_counter_calculator:u_calculator|st      ; pre-synthesis ; missing   ; Top                            ; post-fit          ; GND                                 ; The name does not exist in your design or refers to an invalid hierarchy or bus element.  You may have modified your design after creating the debug instance. ;
+; fifo_generator_0:u_fifo_generator_0|data[0]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[0]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[0]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[0]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[10] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[10]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[10] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[10]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[11] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[11]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[11] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[11]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[12] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[12]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[12] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[12]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[13] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[13]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[13] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[13]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[14] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[14]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[14] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[14]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[15] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[15]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[15] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[15]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[16] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[16]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[16] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[16]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[17] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[17]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[17] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[17]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[18] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[18]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[18] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[18]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[19] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[19]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[19] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[19]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[1]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[1]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[1]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[1]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[20] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[20]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[20] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[20]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[21] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[21]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[21] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[21]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[22] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[22]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[22] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[22]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[23] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[23]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[23] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[23]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[24] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[24]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[24] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[24]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[25] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[25]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[25] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[25]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[26] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[26]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[26] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[26]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[27] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[27]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[27] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[27]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[28] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[28]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[28] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[28]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[29] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[29]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[29] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[29]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[2]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[2]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[2]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[2]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[30] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[30]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[30] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[30]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[31] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[31]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[31] ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[31]                    ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[3]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[3]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[3]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[3]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[4]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[4]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[4]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[4]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[5]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[5]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[5]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[5]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[6]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[6]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[6]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[6]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[7]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[7]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[7]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[7]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[8]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[8]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[8]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[8]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[9]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[9]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|data[9]  ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_data[9]                     ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|rdreq    ; pre-synthesis ; connected ; Top                            ; post-fit          ; usb_ctrl:usb_ctrl_inst|fifo_rd_en~0 ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|rdreq    ; pre-synthesis ; connected ; Top                            ; post-fit          ; usb_ctrl:usb_ctrl_inst|fifo_rd_en~0 ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|wrreq    ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_en                          ; N/A                                                                                                                                                            ;
+; fifo_generator_0:u_fifo_generator_0|wrreq    ; pre-synthesis ; connected ; Top                            ; post-fit          ; fifo_wr_en                          ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|gnd                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~GND ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; auto_signaltap_0|vcc                         ; post-fitting  ; connected ; sld_signaltap:auto_signaltap_0 ; post-synthesis    ; sld_signaltap:auto_signaltap_0|~VCC ; N/A                                                                                                                                                            ;
+; clk                                          ; post-fitting  ; connected ; Top                            ; post-fit          ; clk~input                           ; N/A                                                                                                                                                            ;
++----------------------------------------------+---------------+-----------+--------------------------------+-------------------+-------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Partition Statistics                                                                                                                      ;
++---------------------------------------------+----------------------+--------------------+--------------------------------+--------------------------------+
+; Statistic                                   ; Top                  ; sld_hub:auto_hub   ; sld_signaltap:auto_signaltap_0 ; hard_block:auto_generated_inst ;
++---------------------------------------------+----------------------+--------------------+--------------------------------+--------------------------------+
+; Estimated Total logic elements              ; 4332 / 6272 ( 69 % ) ; 154 / 6272 ( 2 % ) ; 848 / 6272 ( 14 % )            ; 0 / 6272 ( 0 % )               ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Total combinational functions               ; 2940                 ; 127                ; 409                            ; 0                              ;
+; Logic element usage by number of LUT inputs ;                      ;                    ;                                ;                                ;
+;     -- 4 input functions                    ; 429                  ; 54                 ; 196                            ; 0                              ;
+;     -- 3 input functions                    ; 1822                 ; 37                 ; 114                            ; 0                              ;
+;     -- <=2 input functions                  ; 689                  ; 36                 ; 99                             ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Logic elements by mode                      ;                      ;                    ;                                ;                                ;
+;     -- normal mode                          ; 1534                 ; 119                ; 342                            ; 0                              ;
+;     -- arithmetic mode                      ; 1406                 ; 8                  ; 67                             ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Total registers                             ; 2902                 ; 91                 ; 693                            ; 0                              ;
+;     -- Dedicated logic registers            ; 2902 / 6272 ( 46 % ) ; 91 / 6272 ( 1 % )  ; 693 / 6272 ( 11 % )            ; 0 / 6272 ( 0 % )               ;
+;     -- I/O registers                        ; 0                    ; 0                  ; 0                              ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Virtual pins                                ; 0                    ; 0                  ; 0                              ; 0                              ;
+; I/O pins                                    ; 34                   ; 0                  ; 0                              ; 0                              ;
+; Embedded Multiplier 9-bit elements          ; 4 / 30 ( 13 % )      ; 0 / 30 ( 0 % )     ; 0 / 30 ( 0 % )                 ; 0 / 30 ( 0 % )                 ;
+; Total memory bits                           ; 34026                ; 0                  ; 4480                           ; 0                              ;
+; Total RAM block bits                        ; 267264               ; 0                  ; 9216                           ; 0                              ;
+; JTAG                                        ; 1 / 1 ( 100 % )      ; 0 / 1 ( 0 % )      ; 0 / 1 ( 0 % )                  ; 0 / 1 ( 0 % )                  ;
+; PLL                                         ; 0 / 2 ( 0 % )        ; 0 / 2 ( 0 % )      ; 0 / 2 ( 0 % )                  ; 1 / 2 ( 50 % )                 ;
+; M9K                                         ; 29 / 30 ( 96 % )     ; 0 / 30 ( 0 % )     ; 1 / 30 ( 3 % )                 ; 0 / 30 ( 0 % )                 ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Connections                                 ;                      ;                    ;                                ;                                ;
+;     -- Input Connections                    ; 2888                 ; 134                ; 1041                           ; 1                              ;
+;     -- Registered Input Connections         ; 2879                 ; 102                ; 787                            ; 0                              ;
+;     -- Output Connections                   ; 962                  ; 181                ; 34                             ; 2887                           ;
+;     -- Registered Output Connections        ; 66                   ; 181                ; 0                              ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Internal Connections                        ;                      ;                    ;                                ;                                ;
+;     -- Total Connections                    ; 17558                ; 873                ; 4077                           ; 2889                           ;
+;     -- Registered Connections               ; 9371                 ; 643                ; 2731                           ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; External Connections                        ;                      ;                    ;                                ;                                ;
+;     -- Top                                  ; 0                    ; 123                ; 839                            ; 2888                           ;
+;     -- sld_hub:auto_hub                     ; 123                  ; 20                 ; 172                            ; 0                              ;
+;     -- sld_signaltap:auto_signaltap_0       ; 839                  ; 172                ; 64                             ; 0                              ;
+;     -- hard_block:auto_generated_inst       ; 2888                 ; 0                  ; 0                              ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Partition Interface                         ;                      ;                    ;                                ;                                ;
+;     -- Input Ports                          ; 18                   ; 45                 ; 174                            ; 1                              ;
+;     -- Output Ports                         ; 54                   ; 62                 ; 85                             ; 2                              ;
+;     -- Bidir Ports                          ; 0                    ; 0                  ; 0                              ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Registered Ports                            ;                      ;                    ;                                ;                                ;
+;     -- Registered Input Ports               ; 0                    ; 4                  ; 76                             ; 0                              ;
+;     -- Registered Output Ports              ; 0                    ; 29                 ; 71                             ; 0                              ;
+;                                             ;                      ;                    ;                                ;                                ;
+; Port Connectivity                           ;                      ;                    ;                                ;                                ;
+;     -- Input Ports driven by GND            ; 0                    ; 0                  ; 15                             ; 0                              ;
+;     -- Output Ports driven by GND           ; 0                    ; 28                 ; 2                              ; 0                              ;
+;     -- Input Ports driven by VCC            ; 0                    ; 0                  ; 19                             ; 0                              ;
+;     -- Output Ports driven by VCC           ; 0                    ; 0                  ; 1                              ; 0                              ;
+;     -- Input Ports with no Source           ; 0                    ; 25                 ; 39                             ; 0                              ;
+;     -- Output Ports with no Source          ; 0                    ; 0                  ; 0                              ; 0                              ;
+;     -- Input Ports with no Fanout           ; 0                    ; 30                 ; 53                             ; 0                              ;
+;     -- Output Ports with no Fanout          ; 0                    ; 29                 ; 73                             ; 0                              ;
++---------------------------------------------+----------------------+--------------------+--------------------------------+--------------------------------+
+Note: Resource usage numbers presented for Partitions containing post-synthesis logic are estimates.  For Partitions containing post-fit logic, resource usage numbers are accurate based on previous placement information.  Actual Fitter results may vary depending on current Fitter Preservation Level assignments.
+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Partition Pin Processing                                                                                              ;
++----------------------------------------+-----------+---------------+--------------------+---------------------------------------------+
+; Name                                   ; Partition ; Type          ; Location           ; Status                                      ;
++----------------------------------------+-----------+---------------+--------------------+---------------------------------------------+
+; altera_reserved_tck                    ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- altera_reserved_tck             ; Top       ; Input Pad     ; Unplaced           ; Synthesized                                 ;
+;     -- altera_reserved_tck~input       ; Top       ; Input Buffer  ; Unplaced           ; Synthesized                                 ;
+;                                        ;           ;               ;                    ;                                             ;
+; altera_reserved_tdi                    ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- altera_reserved_tdi             ; Top       ; Input Pad     ; Unplaced           ; Synthesized                                 ;
+;     -- altera_reserved_tdi~input       ; Top       ; Input Buffer  ; Unplaced           ; Synthesized                                 ;
+;                                        ;           ;               ;                    ;                                             ;
+; altera_reserved_tdo                    ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- altera_reserved_tdo             ; Top       ; Output Pad    ; Unplaced           ; Synthesized                                 ;
+;     -- altera_reserved_tdo~output      ; Top       ; Output Buffer ; Unplaced           ; Synthesized                                 ;
+;                                        ;           ;               ;                    ;                                             ;
+; altera_reserved_tms                    ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- altera_reserved_tms             ; Top       ; Input Pad     ; Unplaced           ; Synthesized                                 ;
+;     -- altera_reserved_tms~input       ; Top       ; Input Buffer  ; Unplaced           ; Synthesized                                 ;
+;                                        ;           ;               ;                    ;                                             ;
+; clk                                    ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- clk                             ; Top       ; Input Pad     ; IOPAD_X34_Y12_N21  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- clk~input                       ; Top       ; Input Buffer  ; IOIBUF_X34_Y12_N22 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; led                                    ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- led                             ; Top       ; Output Pad    ; IOPAD_X34_Y3_N21   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- led~output                      ; Top       ; Output Buffer ; IOOBUF_X34_Y3_N23  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; meas_signal                            ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- meas_signal                     ; Top       ; Input Pad     ; IOPAD_X28_Y24_N7   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- meas_signal~input               ; Top       ; Input Buffer  ; IOIBUF_X28_Y24_N8  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_0_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_10_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_11_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_12_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_13_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_14_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_15_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_16_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_17_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_18_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_19_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_1_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_20_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_21_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_22_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_23_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_24_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_25_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_26_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_27_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_28_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_29_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_2_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_30_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_31_ ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_3_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_4_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_5_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_6_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_7_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_8_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_data_9_  ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_rdreq    ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; pre_syn.bp.u_fifo_generator_0_wrreq    ; Top       ; Output Port   ; n/a                ;                                             ;
+;                                        ;           ;               ;                    ;                                             ;
+; ref_signal                             ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- ref_signal                      ; Top       ; Input Pad     ; IOPAD_X21_Y24_N0   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- ref_signal~input                ; Top       ; Input Buffer  ; IOIBUF_X21_Y24_N1  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; rst_n                                  ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- rst_n                           ; Top       ; Input Pad     ; IOPAD_X34_Y2_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- rst_n~input                     ; Top       ; Input Buffer  ; IOIBUF_X34_Y2_N15  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[0]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[0]                       ; Top       ; Output Pad    ; IOPAD_X34_Y20_N7   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[0]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y20_N9  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[1]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[1]                       ; Top       ; Output Pad    ; IOPAD_X34_Y17_N0   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[1]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y17_N2  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[2]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[2]                       ; Top       ; Output Pad    ; IOPAD_X34_Y9_N21   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[2]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y9_N23  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[3]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[3]                       ; Top       ; Output Pad    ; IOPAD_X34_Y19_N14  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[3]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y19_N16 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[4]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[4]                       ; Top       ; Output Pad    ; IOPAD_X34_Y6_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[4]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y6_N16  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[5]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[5]                       ; Top       ; Output Pad    ; IOPAD_X34_Y20_N14  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[5]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y20_N16 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[6]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[6]                       ; Top       ; Output Pad    ; IOPAD_X34_Y10_N0   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[6]~output                ; Top       ; Output Buffer ; IOOBUF_X34_Y10_N2  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_dq[7]                              ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_dq[7]                       ; Top       ; Output Pad    ; IOPAD_X32_Y0_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_dq[7]~output                ; Top       ; Output Buffer ; IOOBUF_X32_Y0_N16  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_flaga                              ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_flaga                       ; Top       ; Input Pad     ; IOPAD_X34_Y19_N0   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_flaga~input                 ; Top       ; Input Buffer  ; IOIBUF_X34_Y19_N1  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_flagb                              ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_flagb                       ; Top       ; Input Pad     ; IOPAD_X34_Y19_N7   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_flagb~input                 ; Top       ; Input Buffer  ; IOIBUF_X34_Y19_N8  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_flagc                              ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_flagc                       ; Top       ; Input Pad     ; IOPAD_X34_Y18_N14  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_flagc~input                 ; Top       ; Input Buffer  ; IOIBUF_X34_Y18_N15 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa0                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa0                         ; Top       ; Output Pad    ; IOPAD_X34_Y18_N21  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa0~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y18_N23 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa1                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa1                         ; Top       ; Output Pad    ; IOPAD_X34_Y17_N14  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa1~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y17_N16 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa2                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa2                         ; Top       ; Output Pad    ; IOPAD_X34_Y17_N21  ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa2~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y17_N23 ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa4                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa4                         ; Top       ; Output Pad    ; IOPAD_X34_Y9_N0    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa4~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y9_N2   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa5                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa5                         ; Top       ; Output Pad    ; IOPAD_X34_Y10_N7   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa5~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y10_N9  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa6                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa6                         ; Top       ; Output Pad    ; IOPAD_X34_Y9_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa6~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y9_N16  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pa7                                ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pa7                         ; Top       ; Output Pad    ; IOPAD_X34_Y9_N7    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pa7~output                  ; Top       ; Output Buffer ; IOOBUF_X34_Y9_N9   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pclk                               ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_pclk                        ; Top       ; Output Pad    ; IOPAD_X34_Y18_N0   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pclk~output                 ; Top       ; Output Buffer ; IOOBUF_X34_Y18_N2  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd0                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd0                         ; Top       ; Input Pad     ; IOPAD_X34_Y8_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd0~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y8_N15  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd1                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd1                         ; Top       ; Input Pad     ; IOPAD_X34_Y8_N7    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd1~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y8_N8   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd2                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd2                         ; Top       ; Input Pad     ; IOPAD_X34_Y7_N21   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd2~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y7_N22  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd3                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd3                         ; Top       ; Input Pad     ; IOPAD_X32_Y0_N7    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd3~input                   ; Top       ; Input Buffer  ; IOIBUF_X32_Y0_N8   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd4                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd4                         ; Top       ; Input Pad     ; IOPAD_X34_Y7_N7    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd4~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y7_N8   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd5                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd5                         ; Top       ; Input Pad     ; IOPAD_X34_Y7_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd5~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y7_N15  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd6                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd6                         ; Top       ; Input Pad     ; IOPAD_X34_Y8_N21   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd6~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y8_N22  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_pd7                                ; Top       ; Input Port    ; n/a                ;                                             ;
+;     -- usb_pd7                         ; Top       ; Input Pad     ; IOPAD_X34_Y4_N21   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_pd7~input                   ; Top       ; Input Buffer  ; IOIBUF_X34_Y4_N22  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_rd                                 ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_rd                          ; Top       ; Output Pad    ; IOPAD_X32_Y0_N0    ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_rd~output                   ; Top       ; Output Buffer ; IOOBUF_X32_Y0_N2   ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
+; usb_wr                                 ; Top       ; Output Port   ; n/a                ;                                             ;
+;     -- usb_wr                          ; Top       ; Output Pad    ; IOPAD_X34_Y3_N14   ; Preserved from Post-Fit or Imported Netlist ;
+;     -- usb_wr~output                   ; Top       ; Output Buffer ; IOOBUF_X34_Y3_N16  ; Preserved from Post-Fit or Imported Netlist ;
+;                                        ;           ;               ;                    ;                                             ;
++----------------------------------------+-----------+---------------+--------------------+---------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge Resource Usage Summary                                                                                                    ;
++---------------------------------------------+---------------------------------------------------------------------------------------------+
+; Resource                                    ; Usage                                                                                       ;
++---------------------------------------------+---------------------------------------------------------------------------------------------+
+; Estimated Total logic elements              ; 5,332 / 6,272 ( 85 % )                                                                      ;
+;                                             ;                                                                                             ;
+; Total combinational functions               ; 3476                                                                                        ;
+; Logic element usage by number of LUT inputs ;                                                                                             ;
+;     -- 4 input functions                    ; 679                                                                                         ;
+;     -- 3 input functions                    ; 1973                                                                                        ;
+;     -- <=2 input functions                  ; 824                                                                                         ;
+;                                             ;                                                                                             ;
+; Logic elements by mode                      ;                                                                                             ;
+;     -- normal mode                          ; 1995                                                                                        ;
+;     -- arithmetic mode                      ; 1481                                                                                        ;
+;                                             ;                                                                                             ;
+; Total registers                             ; 3686                                                                                        ;
+;     -- Dedicated logic registers            ; 3686                                                                                        ;
+;     -- I/O registers                        ; 0                                                                                           ;
+;                                             ;                                                                                             ;
+; I/O pins                                    ; 34                                                                                          ;
+; Total memory bits                           ; 38506                                                                                       ;
+;                                             ;                                                                                             ;
+; Embedded Multiplier 9-bit elements          ; 4                                                                                           ;
+;                                             ;                                                                                             ;
+; Total PLLs                                  ; 1                                                                                           ;
+;     -- PLLs                                 ; 1                                                                                           ;
+;                                             ;                                                                                             ;
+; Maximum fan-out node                        ; alt_pll:alt_pll_inst|altpll:altpll_component|alt_pll_altpll:auto_generated|wire_pll1_clk[0] ;
+; Maximum fan-out                             ; 2888                                                                                        ;
+; Total fan-out                               ; 21133                                                                                       ;
+; Average fan-out                             ; 2.75                                                                                        ;
++---------------------------------------------+---------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Partition Merge RAM Summary                                                                                                                                                                                                                                                                                                                                                      ;
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; Name                                                                                                                                                                                                                                                                        ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size  ; MIF  ;
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFNumerator_rtl_0|shift_taps_foo:auto_generated|altsyncram_2e81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 15           ; 2            ; 15           ; 2            ; 30    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_0|shift_taps_coo:auto_generated|altsyncram_ud81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 30           ; 2            ; 30           ; 2            ; 60    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_10|shift_taps_soo:auto_generated|altsyncram_sd81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 20           ; 2            ; 20           ; 2            ; 40    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_11|shift_taps_too:auto_generated|altsyncram_ke81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 19           ; 6            ; 19           ; 6            ; 114   ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_12|shift_taps_uoo:auto_generated|altsyncram_fe81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 18           ; 4            ; 18           ; 4            ; 72    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_13|shift_taps_joo:auto_generated|altsyncram_ce81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 17           ; 4            ; 17           ; 4            ; 68    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_14|shift_taps_voo:auto_generated|altsyncram_ge81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 16           ; 4            ; 16           ; 4            ; 64    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_15|shift_taps_hoo:auto_generated|altsyncram_5e81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 14           ; 4            ; 14           ; 4            ; 56    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_16|shift_taps_0po:auto_generated|altsyncram_he81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 13           ; 4            ; 13           ; 4            ; 52    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_17|shift_taps_eoo:auto_generated|altsyncram_0e81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 12           ; 4            ; 12           ; 4            ; 48    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_18|shift_taps_1po:auto_generated|altsyncram_ie81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 11           ; 4            ; 11           ; 4            ; 44    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_19|shift_taps_2po:auto_generated|altsyncram_td81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 10           ; 4            ; 10           ; 4            ; 40    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_1|shift_taps_boo:auto_generated|altsyncram_ee81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 29           ; 2            ; 29           ; 2            ; 58    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_20|shift_taps_3po:auto_generated|altsyncram_cb81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 9            ; 4            ; 9            ; 4            ; 36    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_21|shift_taps_aoo:auto_generated|altsyncram_8b81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 8            ; 4            ; 8            ; 4            ; 32    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_22|shift_taps_2no:auto_generated|altsyncram_6b81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 7            ; 4            ; 7            ; 4            ; 28    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_23|shift_taps_4no:auto_generated|altsyncram_4b81:altsyncram2|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 6            ; 4            ; 6            ; 4            ; 24    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_2|shift_taps_doo:auto_generated|altsyncram_de81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 28           ; 2            ; 28           ; 2            ; 56    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_3|shift_taps_loo:auto_generated|altsyncram_be81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 27           ; 2            ; 27           ; 2            ; 54    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_4|shift_taps_moo:auto_generated|altsyncram_8e81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 26           ; 2            ; 26           ; 2            ; 52    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_5|shift_taps_noo:auto_generated|altsyncram_6e81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 25           ; 2            ; 25           ; 2            ; 50    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_6|shift_taps_ooo:auto_generated|altsyncram_7e81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 24           ; 2            ; 24           ; 2            ; 48    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_7|shift_taps_poo:auto_generated|altsyncram_3e81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 23           ; 2            ; 23           ; 2            ; 46    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_8|shift_taps_qoo:auto_generated|altsyncram_9e81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 22           ; 2            ; 22           ; 2            ; 44    ; None ;
+; edge_counter_calculator:u_calculator|div_gen_0:div_u2|lpm_divide:LPM_DIVIDE_component|lpm_divide_nvu:auto_generated|sign_div_unsign_9sh:divider|alt_u_div_ulg:divider|altshift_taps:DFFQuotient_rtl_9|shift_taps_roo:auto_generated|altsyncram_vd81:altsyncram2|ALTSYNCRAM  ; AUTO ; Simple Dual Port ; 21           ; 2            ; 21           ; 2            ; 42    ; None ;
+; fifo_generator_0:u_fifo_generator_0|dcfifo_mixed_widths:dcfifo_mixed_widths_component|dcfifo_fpf1:auto_generated|altsyncram_2qu:fifo_ram|ALTSYNCRAM                                                                                                                         ; AUTO ; Simple Dual Port ; 1024         ; 32           ; 4096         ; 8            ; 32768 ; None ;
+; sld_signaltap:auto_signaltap_0|sld_signaltap_impl:sld_signaltap_body|sld_signaltap_implb:sld_signaltap_body|altsyncram:\stp_non_zero_ram_gen:stp_buffer_ram|altsyncram_6524:auto_generated|ALTSYNCRAM                                                                       ; AUTO ; Simple Dual Port ; 128          ; 35           ; 128          ; 35           ; 4480  ; None ;
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+------+
+
+
++-----------------------------------------------------------------------------------------------+
+; Partition Merge DSP Block Usage Summary                                                       ;
++---------------------------------------+-------------+---------------------+-------------------+
+; Statistic                             ; Number Used ; Available per Block ; Maximum Available ;
++---------------------------------------+-------------+---------------------+-------------------+
+; Simple Multipliers (9-bit)            ; 0           ; 2                   ; 30                ;
+; Simple Multipliers (18-bit)           ; 2           ; 1                   ; 15                ;
+; Embedded Multiplier Blocks            ; 2           ; --                  ; 15                ;
+; Embedded Multiplier 9-bit elements    ; 4           ; 2                   ; 30                ;
+; Signed Embedded Multipliers           ; 1           ; --                  ; --                ;
+; Unsigned Embedded Multipliers         ; 0           ; --                  ; --                ;
+; Mixed Sign Embedded Multipliers       ; 1           ; --                  ; --                ;
+; Variable Sign Embedded Multipliers    ; 0           ; --                  ; --                ;
+; Dedicated Input Shift Register Chains ; 0           ; --                  ; --                ;
++---------------------------------------+-------------+---------------------+-------------------+
+
+
++--------------------------+
+; Partition Merge Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Partition Merge
+    Info: Version 18.0.0 Build 614 04/24/2018 SJ Standard Edition
+    Info: Processing started: Wed Dec 24 14:11:02 2025
+Info: Command: quartus_cdb --read_settings_files=off --write_settings_files=off top_fpga -c top_fpga --merge=on
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (35006): Using previously generated Fitter netlist for partition "Top"
+Info (35007): Using synthesis netlist for partition "sld_hub:auto_hub"
+Info (35007): Using synthesis netlist for partition "sld_signaltap:auto_signaltap_0"
+Critical Warning (35025): Partially connected in-system debug instance "auto_signaltap_0" to 101 of its 103 required data inputs, trigger inputs, acquisition clocks, and dynamic pins.  There were 0 illegal, 0 inaccessible, and 2 missing sources or connections.
+Info (35002): Resolved and merged 3 partition(s)
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 10 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "usb_pd7" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd6" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd5" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd4" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd3" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd2" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd1" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_pd0" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 18
+    Warning (15610): No output dependent on input pin "usb_flaga" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 19
+    Warning (15610): No output dependent on input pin "usb_flagc" File: C:/Users/Administrator/Desktop/bishe/USB_new_8/USB_new_8/rtl/top_fpga.v Line: 19
+Info (21057): Implemented 5489 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 18 input pins
+    Info (21059): Implemented 20 output pins
+    Info (21061): Implemented 5379 logic cells
+    Info (21064): Implemented 64 RAM segments
+    Info (21065): Implemented 1 PLLs
+    Info (21062): Implemented 4 DSP elements
+Info: Quartus Prime Partition Merge was successful. 0 errors, 13 warnings
+    Info: Peak virtual memory: 4739 megabytes
+    Info: Processing ended: Wed Dec 24 14:11:05 2025
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:02
+
+

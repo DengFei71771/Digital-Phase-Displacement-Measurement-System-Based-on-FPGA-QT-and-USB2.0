@@ -1,0 +1,4 @@
+v1
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,edge_counter_calculator:u_calculator|mult_32:mult_inst|lpm_mult:lpm_mult_component|mult_3kr:auto_generated|mac_out2,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,edge_counter_calculator:u_calculator|mult_32:mult_inst|lpm_mult:lpm_mult_component|mult_3kr:auto_generated|mac_out4,
+PORT_SWAPPING,PORT_SWAPPING_FINISHED,edge_counter_calculator:u_calculator|mult_32:mult_inst|lpm_mult:lpm_mult_component|mult_3kr:auto_generated|mac_mult3,

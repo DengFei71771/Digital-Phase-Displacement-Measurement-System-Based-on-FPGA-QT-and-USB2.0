@@ -1,0 +1,50 @@
+//file name:	usb_ctrl.v
+//author:		shugenyin
+//date:			2018.1.9
+//function:		USB Slave FIFO controllor
+//log:
+
+module usb_ctrl(
+	input rst_n,
+	input cam_hsync,
+	input [7:0] cam_data,
+	input cam_pclk,
+
+	output 	[7:0]		usb_dq, 	
+	output			 	usb_pclk, 
+	output				usb_cs, 
+	output		 		usb_wr, 
+	output				usb_rd, 
+	output				usb_oe, 
+	output				usb_a0, 
+	output				usb_a1, 
+	output				usb_pkt,	
+	output				usb_pa0,
+	input             usb_pd2
+
+);
+
+reg [0:0] usb_pd2_buf;
+
+always @(posedge cam_pclk)
+	if(~rst_n)
+		usb_pd2_buf <= 0;
+	else 
+		usb_pd2_buf <= usb_pd2;
+
+assign usb_cs  = 1'b0;
+assign usb_rd  = 1'b1;
+assign usb_oe  = 1'b1;
+
+assign usb_a0 = 1'b0;
+assign usb_a1 = 1'b0;
+
+assign usb_pkt = 1'b1;
+
+assign usb_pclk     = cam_pclk;
+assign usb_wr       = ~(cam_hsync && usb_pd2_buf);
+assign usb_dq       = cam_data;
+assign usb_pa0      = 1;
+
+
+endmodule

@@ -1,0 +1,7 @@
+
+State Machine - |top_fpga|averager_10k:u_averager|div_state
+Name div_state.S_DONE div_state.S_DIV2 div_state.S_DIV1 div_state.S_IDLE 
+div_state.S_IDLE 0 0 0 0 
+div_state.S_DIV1 0 0 1 1 
+div_state.S_DIV2 0 1 0 1 
+div_state.S_DONE 1 0 0 1 

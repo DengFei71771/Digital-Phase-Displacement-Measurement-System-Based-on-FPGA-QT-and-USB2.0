@@ -1,0 +1,252 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/simulation/modelsim
+valt_pll
+Z1 !s110 1774101422
+!i10b 1
+!s100 dPJY<;EnFhE7JJb4g5jTY1
+IDZV=d^D@bOVKc`XC[96X`3
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1773650626
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/alt_pll.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/alt_pll.v
+Z3 L0 39
+Z4 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z5 !s108 1774101422.000000
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/alt_pll.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/alt_pll.v|
+!i113 1
+Z6 o-vlog01compat -work work
+Z7 !s92 -vlog01compat -work work +incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl
+Z8 tCvgOpt 0
+valt_pll_altpll
+R1
+!i10b 1
+!s100 @QdYUI1o><W=MP0:E?3_R2
+I^eIND]]I`97GR;jc`44Nd3
+R2
+R0
+w1773650651
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db/alt_pll_altpll.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db/alt_pll_altpll.v
+L0 29
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db/alt_pll_altpll.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db/alt_pll_altpll.v|
+!i113 1
+R6
+!s92 -vlog01compat -work work +incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/db
+R8
+vaverager_10k
+R1
+!i10b 1
+!s100 2aQ_<AaII@281_T_N_5`?0
+IcTXKh3RDVCaZFcNA@PP]a3
+R2
+R0
+w1773892936
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/averager_10k.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/averager_10k.v
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/averager_10k.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/averager_10k.v|
+!i113 1
+R6
+Z9 !s92 -vlog01compat -work work +incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8
+R8
+vdiv_gen_0
+R1
+!i10b 1
+!s100 Y>3hPP4^DK=<i]:Pg`59]2
+IFl<=TPD:ZLkG`R>l5M^mk2
+R2
+R0
+w1767945644
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/div_gen_0.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/div_gen_0.v
+R3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/div_gen_0.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/div_gen_0.v|
+!i113 1
+R6
+R9
+R8
+vedge_counter_calculator
+R1
+!i10b 1
+!s100 @]nmFZ@K?Ia84YE::l5He3
+I;d8bnf?gS`@co4jeK5f?f1
+R2
+R0
+w1773746241
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_counter_calculator.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_counter_calculator.v
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_counter_calculator.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_counter_calculator.v|
+!i113 1
+R6
+R7
+R8
+vedge_interval_counter_4way
+R1
+!i10b 1
+!s100 f18C><AQW5@Z7EX;l=;_L3
+ILSOKG30W_mJ?U_@Jmj0BE1
+R2
+R0
+w1774100981
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_interval_counter_4way.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_interval_counter_4way.v
+L0 6
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_interval_counter_4way.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/edge_interval_counter_4way.v|
+!i113 1
+R6
+R7
+R8
+vfifo_generator_0
+R1
+!i10b 1
+!s100 oM1TkE6cRb`d=]d;HRekN1
+IP`3;mSRC:52d:ae=5lG:91
+R2
+R0
+w1766557782
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/fifo_generator_0.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/fifo_generator_0.v
+R3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/fifo_generator_0.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/fifo_generator_0.v|
+!i113 1
+R6
+R9
+R8
+vmult_32
+R1
+!i10b 1
+!s100 <E4[n??VUliAc;B5KcDS73
+ILc8PFCf^[?mT=NDJBd:eJ3
+R2
+R0
+w1766304523
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/mult_32.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/mult_32.v
+R3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/mult_32.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/mult_32.v|
+!i113 1
+R6
+R9
+R8
+vtb_top_fpga
+R1
+!i10b 1
+!s100 _]HU8iO>l4CQSRHLKFJVC0
+I=NdmdX3>1:A=cXcXb_2^U2
+R2
+R0
+w1774101328
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/tb_top_fpga.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/tb_top_fpga.v
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/tb_top_fpga.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/tb_top_fpga.v|
+!i113 1
+R6
+R9
+R8
+vtop_fpga
+R1
+!i10b 1
+!s100 ^W5hP64iKz50]Tdd0lKbD3
+I@Y=30Z18fVi]aQh]SF2MP3
+R2
+R0
+w1773973080
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/top_fpga.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/top_fpga.v
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/top_fpga.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/top_fpga.v|
+!i113 1
+R6
+R7
+R8
+vusb_ctrl
+R1
+!i10b 1
+!s100 N`V>6Bn2MZ@<8_DoAiDjk2
+IKFMcmk^UVVGFb=;djZ>lA1
+R2
+R0
+w1766393083
+8C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/usb_ctrl.v
+FC:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/usb_ctrl.v
+L0 3
+R4
+r1
+!s85 0
+31
+R5
+!s107 C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/usb_ctrl.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl|C:/Users/Administrator/Desktop/bishe/verilog1/USB_new_8/USB_new_8/rtl/usb_ctrl.v|
+!i113 1
+R6
+R7
+R8

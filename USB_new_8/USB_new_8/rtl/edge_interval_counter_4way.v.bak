@@ -1,0 +1,113 @@
+`timescale 1ns / 1ps
+
+module edge_interval_counter_4way(
+    input  wire clk_48m,      // 48MHz时钟
+    input  wire rst_n,
+    input  wire ref_signal,   // 参考信号
+    input  wire meas_signal,  // 测量信号
+    
+    // 四种边沿间隔计数输出
+    output reg [31:0] N_plus,    // ref↑→meas↑
+    output reg [31:0] N_minus,   // meas↑→ref↑
+    output reg [31:0] Np_prime,  // ref↓→meas↓
+    output reg [31:0] Nm_prime,  // meas↓→ref↓
+    
+    output reg valid             // 一组计数结果有效（打一拍）
+);
+
+    // 边沿检测
+    reg ref_prev, meas_prev;
+    wire ref_posedge  =  ref_signal & ~ref_prev;
+    wire ref_negedge  = ~ref_signal &  ref_prev;
+    wire meas_posedge =  meas_signal & ~meas_prev;
+    wire meas_negedge = ~meas_signal &  meas_prev;
+
+    always @(posedge clk_48m or negedge rst_n) begin
+        if (!rst_n) begin
+            ref_prev  <= 1'b0;
+            meas_prev <= 1'b0;
+        end else begin
+            ref_prev  <= ref_signal;
+            meas_prev <= meas_signal;
+        end
+    end
+
+    // 计数 & 完成标志
+    reg [3:0]  capture_active; 
+    reg [31:0] counter_plus, counter_minus, counter_p_prime, counter_m_prime;
+    reg [3:0]  done_mask;  // bit0:N+ bit1:N- bit2:N'+ bit3:N'-
+
+    always @(posedge clk_48m or negedge rst_n) begin
+        if (!rst_n) begin
+            capture_active  <= 4'b0;
+            counter_plus    <= 0;
+            counter_minus   <= 0;
+            counter_p_prime <= 0;
+            counter_m_prime <= 0;
+            N_plus          <= 0;
+            N_minus         <= 0;
+            Np_prime        <= 0;
+            Nm_prime        <= 0;
+            done_mask       <= 4'b0;
+            valid           <= 1'b0;
+        end else begin
+            valid <= 1'b0; // 默认拉低
+
+            // N+ : ref↑ → meas↑
+            if (ref_posedge) begin
+                capture_active[0] <= 1'b1;
+                counter_plus      <= 32'd0;
+            end else if (meas_posedge && capture_active[0]) begin
+                capture_active[0] <= 1'b0;
+                N_plus            <= counter_plus;
+                done_mask[0]      <= 1'b1;
+            end else if (capture_active[0]) begin
+                counter_plus      <= counter_plus + 1'b1;
+            end
+
+            // N- : meas↑ → ref↑
+            if (meas_posedge) begin
+                capture_active[1] <= 1'b1;
+                counter_minus     <= 32'd0;
+            end else if (ref_posedge && capture_active[1]) begin
+                capture_active[1] <= 1'b0;
+                N_minus           <= counter_minus;
+                done_mask[1]      <= 1'b1;
+            end else if (capture_active[1]) begin
+                counter_minus     <= counter_minus + 1'b1;
+            end
+
+            // N'+ : ref↓ → meas↓
+            if (ref_negedge) begin
+                capture_active[2] <= 1'b1;
+                counter_p_prime   <= 32'd0;
+            end else if (meas_negedge && capture_active[2]) begin
+                capture_active[2] <= 1'b0;
+                Np_prime          <= counter_p_prime;
+                done_mask[2]      <= 1'b1;
+            end else if (capture_active[2]) begin
+                counter_p_prime   <= counter_p_prime + 1'b1;
+            end
+
+            // N'- : meas↓ → ref↓
+            if (meas_negedge) begin
+                capture_active[3] <= 1'b1;
+                counter_m_prime   <= 32'd0;
+            end else if (ref_negedge && capture_active[3]) begin
+                capture_active[3] <= 1'b0;
+                Nm_prime          <= counter_m_prime;
+                done_mask[3]      <= 1'b1;
+            end else if (capture_active[3]) begin
+                counter_m_prime   <= counter_m_prime + 1'b1;
+            end
+
+            // 四路都完成 → 打一拍 valid，并清 done_mask，进入下一轮
+            if (&done_mask) begin
+                valid     <= 1'b1;
+                done_mask <= 4'b0000;
+            end
+        end
+    end
+
+endmodule
+

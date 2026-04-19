@@ -1,0 +1,69 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "usb_pclk",
+					"strict" : false
+				},
+				{
+					"name" : "usb_wr",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[0]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[1]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[2]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[3]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[4]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[5]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[6]",
+					"strict" : false
+				},
+				{
+					"name" : "usb_dq[7]",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "usb_flagb",
+					"strict" : false
+				},
+				{
+					"name" : "rst_n",
+					"strict" : false
+				},
+				{
+					"name" : "ref_signal",
+					"strict" : false
+				},
+				{
+					"name" : "meas_signal",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

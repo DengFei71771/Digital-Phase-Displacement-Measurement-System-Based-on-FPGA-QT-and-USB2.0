@@ -1,0 +1,11 @@
+# USB相位数据读取程序依赖包
+# 安装方法: pip install -r requirements.txt
+
+pyusb>=1.2.1
+matplotlib>=3.5.0
+numpy>=1.21.0
+
+# Windows系统额外需要libusb驱动
+# 下载地址: https://github.com/libusb/libusb/releases
+# 将libusb-1.0.dll复制到Python安装目录或system32目录
+
